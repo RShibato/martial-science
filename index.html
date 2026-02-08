@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>格闘技科学 - 科学が、格闘技を変える</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f8f8;
+            --bg-tertiary: #0a0a0a;
+            --text-primary: #0a0a0a;
+            --text-secondary: #525252;
+            --text-tertiary: #a3a3a3;
+            --accent: #dc2626;
+            --accent-light: #fef2f2;
+            --border: #e5e5e5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.125rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Hero */
+        .hero {
+            margin-top: 80px;
+            padding: 10rem 2rem 8rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .hero-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero h1 span {
+            color: var(--accent);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: var(--text-primary);
+            color: white;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border: 2px solid var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+        }
+        
+        /* Section */
+        section {
+            padding: 6rem 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Vision */
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+        
+        .vision-card h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .vision-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .vision-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* Products */
+        .products {
+            background: var(--bg-secondary);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 3rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-status {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.625rem;
+            letter-spacing: 0.1em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2px;
+        }
+        
+        .status-live {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-dev {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-planned {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        .product-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .product-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .product-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .product-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Stats */
+        .stats {
+            background: var(--bg-tertiary);
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #a3a3a3;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Blog Preview */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .blog-card {
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .blog-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e5e5e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+        }
+        
+        .blog-content {
+            padding: 2rem;
+        }
+        
+        .blog-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-bottom: 1rem;
+        }
+        
+        .blog-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        
+        .blog-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+        
+        /* Contact */
+        .contact {
+            background: var(--bg-secondary);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .contact-details {
+            list-style: none;
+        }
+        
+        .contact-details li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .contact-details strong {
+            display: block;
+            font-size: 0.75rem;
+            font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            font-family: inherit;
+            font-size: 0.875rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--text-primary);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--bg-tertiary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h4 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            color: #a3a3a3;
+            line-height: 1.8;
+            font-size: 0.875rem;
+        }
+        
+        .footer-links h5 {
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links a {
+            color: #a3a3a3;
+            text-decoration: none;
+            font-size: 0.875rem;
+            display: block;
+            padding: 0.25rem 0;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #a3a3a3;
+            font-size: 0.75rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .vision-grid,
+            .products-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1rem;
+            }
+            
+            .hero {
+                padding: 6rem 1rem 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">格闘技科学</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-label">Kakutogi Kagaku</div>
+        <h1>科学の力で<br><span>格闘技</span>を<br>アップデートする</h1>
+        <p class="hero-subtitle">
+            格闘家支援、メディア、パーソナルトレーニング。<br>
+            3つの事業で格闘技の新しい可能性を切り拓きます。
+        </p>
+        <div class="hero-buttons">
+            <a href="#products" class="btn-primary">プロダクトを見る</a>
+            <a href="#about" class="btn-secondary">ビジョンを知る</a>
+        </div>
+    </section>
+    
+    <!-- Vision -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Philosophy</div>
+                <h2 class="section-title">Vision & Mission</h2>
+                <p class="section-description">
+                    私たちは、科学的アプローチを通じて格闘技のパフォーマンスを最大化することを目指しています。
+                </p>
+            </div>
+            
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <h3>Vision</h3>
+                    <h4>科学の力で格闘技をアップデートする</h4>
+                    <p>
+                        選手のパフォーマンス向上、ファンの体験向上、そして未来のトレーニング革新。科学とテクノロジーで格闘技の全てのレイヤーを進化させます。
+                    </p>
+                </div>
+                
+                <div class="vision-card">
+                    <h3>Mission</h3>
+                    <h4>3つの事業で格闘技を支える</h4>
+                    <p>
+                        格闘家支援、メディア、パーソナルトレーニング。それぞれが独立しながらも連携し、格闘技エコシステム全体を科学的にサポートします。
+                    </p>
+                </div>
+                
+                <div class="vision-card">
+                    <h3>Values</h3>
+                    <h4>エビデンスと革新</h4>
+                    <p>
+                        データに基づいた意思決定、最新テクノロジーの活用、そしてコミュニティ主導の成長。常に科学的根拠を持ちながら、未来を創造します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Products</div>
+                <h2 class="section-title">3つの事業</h2>
+                <p class="section-description">
+                    選手、ファン、そして未来。格闘技の全てのレイヤーを科学でアップデートします。
+                </p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-status status-live">公開中</span>
+                    <h3>WEIGHT COACH</h3>
+                    <div style="font-size: 0.875rem; color: #dc2626; font-weight: 600; margin-bottom: 1rem;">格闘家支援事業</div>
+                    <p>科学的減量管理アプリ。データに基づいた体重・栄養管理で、選手のパフォーマンスを最大化します。</p>
+                    <ul class="product-features">
+                        <li>精密な体重・体脂肪率管理</li>
+                        <li>栄養バランス可視化（PFC）</li>
+                        <li>適正階級診断</li>
+                        <li>メンタルサポート機能</li>
+                    </ul>
+                    <a href="https://rshibato.github.io/weight-coach/" class="product-link">アプリを開く →</a>
+                </div>
+                
+                <div class="product-card">
+                    <span class="product-status status-dev">開発中</span>
+                    <h3>FIGHT HUB</h3>
+                    <div style="font-size: 0.875rem; color: #dc2626; font-weight: 600; margin-bottom: 1rem;">メディア事業</div>
+                    <p>格闘技ファンのためのプラットフォーム。選手情報、ランキング、試合日程を集約し、コミュニティを形成。</p>
+                    <ul class="product-features">
+                        <li>選手データベース</li>
+                        <li>シチズンランキング（ファン投票）</li>
+                        <li>試合日程・過去試合リンク</li>
+                        <li>ファンコミュニティ機能</li>
+                    </ul>
+                    <span class="product-link" style="opacity: 0.5;">近日公開予定</span>
+                </div>
+                
+                <div class="product-card">
+                    <span class="product-status status-dev">開発中</span>
+                    <h3>MY CORNER</h3>
+                    <div style="font-size: 0.875rem; color: #dc2626; font-weight: 600; margin-bottom: 1rem;">パーソナルトレーニング事業</div>
+                    <p>格闘家と一般人をマッチング。本物の格闘家から学べる場を提供し、若手格闘家の収入源も創出。</p>
+                    <ul class="product-features">
+                        <li>格闘家マッチング</li>
+                        <li>オンライン予約システム</li>
+                        <li>レビュー・評価機能</li>
+                        <li>将来的にAIロボット導入</li>
+                    </ul>
+                    <span class="product-link" style="opacity: 0.5;">近日公開予定</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">事業展開</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">選手</div>
+                    <div class="stat-label">+ ファン + 一般</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">公開済みサービス</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">可能性</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Blog -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Knowledge</div>
+                <h2 class="section-title">Blog & Research</h2>
+                <p class="section-description">
+                    科学的根拠に基づいた、格闘技のパフォーマンス向上に関する記事。
+                </p>
+            </div>
+            
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">Coming Soon</div>
+                    <div class="blog-content">
+                        <div class="blog-date">2026.02.15</div>
+                        <h4>科学的に正しい減量方法</h4>
+                        <p>急激な減量がパフォーマンスに与える影響と、科学的根拠に基づいた安全な減量プロトコル。</p>
+                    </div>
+                </article>
+                
+                <article class="blog-card">
+                    <div class="blog-image">Coming Soon</div>
+                    <div class="blog-content">
+                        <div class="blog-date">2026.02.20</div>
+                        <h4>PFCバランスの最適化</h4>
+                        <p>格闘技選手に最適なタンパク質・脂質・炭水化物のバランスとは。最新研究から読み解く。</p>
+                    </div>
+                </article>
+                
+                <article class="blog-card">
+                    <div class="blog-image">Coming Soon</div>
+                    <div class="blog-content">
+                        <div class="blog-date">2026.02.25</div>
+                        <h4>計量前日の水分管理</h4>
+                        <p>計量をクリアしながら、試合当日のパフォーマンスを最大化する水分管理戦略。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>お問い合わせ</h3>
+                    <p>
+                        プロダクトに関するご質問、ご提案、パートナーシップのご相談など、お気軽にお問い合わせください。
+                    </p>
+                    <ul class="contact-details">
+                        <li>
+                            <strong>Email</strong>
+                            info@kakutogi-kagaku.com
+                        </li>
+                        <li>
+                            <strong>所在地</strong>
+                            準備中
+                        </li>
+                        <li>
+                            <strong>設立</strong>
+                            2026年（予定）
+                        </li>
+                    </ul>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">メッセージ</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">送信する</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h4>格闘技科学</h4>
+                <p>
+                    科学の力で格闘技をアップデートする。格闘家支援、メディア、パーソナルトレーニングの3事業で格闘技エコシステムを創造します。
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <h5>Products</h5>
+                <ul>
+                    <li><a href="https://rshibato.github.io/weight-coach/">WEIGHT COACH</a></li>
+                    <li><a href="#">FIGHT HUB</a></li>
+                    <li><a href="#">MY CORNER</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#">利用規約</a></li>
+                    <li><a href="#">プライバシーポリシー</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2026 格闘技科学 (Kakutogi Kagaku). All rights reserved.
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('送信機能は準備中です。直接 info@kakutogi-kagaku.com までご連絡ください。');
+        });
+    </script>
+</body>
+</html>
